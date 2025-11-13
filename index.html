@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Тренер по боксу</title>
+    <link rel="icon" type="image/png" sizes="16x16" href="./icons/favicon-16x16.png" />
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script src="app.js" defer></script>
+    <link rel="stylesheet" href="main.css">
+  </head>
+  <body>
+    <div id="app">
+      <header id="header">
+        <div class="container">
+          <nav>
+            <a href="#about" class="logo"
+              ><img src="./icons/boxing-glove.svg" alt="logo" width="70px" />
+              Тренер</a>
+            <ul class="nav-list">
+              <li class="nav-item">
+                <a class="nav-link" href="#about">Про меня</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#services">Тренировки</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#testimonials">Отзывы</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#gallery">Галерея</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#achievements">Достижения</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact">Контакты</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#location">Адрес</a>
+              </li>
+            </ul>
+            <!-- Кнопка бургера -->
+            <div class="hamburger" @click="toggleMenu">
+              <img
+                v-if="!isMobileMenuOpen"
+                src="./icons/menu.svg"
+                alt="Меню"
+                width="30"
+              />
+              <img v-else src="./icons/close.svg" alt="Закрыть" width="30" />
+            </div>
+            <!-- Мобильное меню -->
+            <ul v-if="isMobileMenuOpen" class="nav-list mobile-nav">
+              <li class="nav-item">
+                <a class="nav-link" href="#about" @click="closeMenu">Про меня</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#services" @click="closeMenu">Тренировки</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#testimonials" @click="closeMenu">Отзывы</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#gallery" @click="closeMenu">Галерея</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#achievements" @click="closeMenu">Достижения</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#contact" @click="closeMenu">Контакты</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#location" @click="closeMenu">Адрес</a>
+              </li>
+            </ul>
+          </nav>
+        </div>
+      </header>
+      <div class="parallax-container">
+        <div class="parallax-layer layer-1"></div>
+        <div class="parallax-layer layer-2"></div>
+        <div class="parallax-content">
+          <h1>Сергей - тренер по боксу</h1>
+          <p>Опыт тренерской работыболее 15 лет.</p>
+          <p>Индивидуальный подход к каждому ученику.</p>
+          <div class="parallax-scroll-indicator"><img src="./icons/arrow.png" alt="стрелка вниз"></div>
+        </div>
+      </div>
+       <main class="content-wrapper">
+        <section id="about" class="section section-about">
+          <div class="container">
+            <h2>Привет, меня зовут Сергей</h2>
+            <div class="about-content">
+              <div class="about-text">
+                <p>
+                  Тренер по боксу с более чем 15-летним опытом. Обучаю как
+                  новичков, так и профессионалов.
+                </p>
+                <p>
+                  Мои ученики побеждали на чемпионатах и турнирах различного
+                  уровня. <br>Уверен, что каждый может достичь результата при
+                  правильном подходе.
+                </p>
+                <p>
+                  Последние годы все чаще приходят тренироваться
+                  представительницы "слабого" пола. <br>С девушками работать
+                  интересно, гораздо легче и приятней.
+                </p>
+              </div>
+              <div class="about-image"></div>
+            </div>
+          </div>
+        </section>
+        <section id="services" class="section section-services">
+          <div class="container">
+            <div class="services-wrapper">
+              <h2>Тренировки</h2>
+              <ul class="services-list">
+                <li class="services-item">Индивидуальные тренировки</li>
+                <li class="services-item">Групповые занятия</li>
+                <li class="services-item">Подготовка к соревнованиям</li>
+                <li class="services-item">"Постановка" удара</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+        <section id="testimonials" class="section section-testimonials">
+          <div class="container">
+            <h2>Отзывы учеников</h2>
+            <div class="reviews-wrapper">
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img src="./images/German.avif" alt="German" loading="lazy" />
+                </div>
+                <h3 class="reviews-title">Герман Тологаев</h3>
+                <p class="reviews-text">
+                  Тренер учит не просто бить, а думать в ринге. Очень
+                  внимательный, всегда заметит ошибку и исправит. Мы поработали
+                  — и за несколько месяцев я сильно прибавил в боксе.
+                </p>
+              </div>
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img
+                    src="./images/Alena.avif"
+                    alt="Alena"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="reviews-title">Алёна Алексеева</h3>
+                <p class="reviews-text">
+                  У меня были проблемы со спиной и не решалась заняться боксом,
+                  а хотелось. Сергей развеял мои сомнения, подобрал упражнения и
+                  постепенно влилась в группу. Сейчас стою в парах с суровыми
+                  мужчинами.
+                </p>
+              </div>
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img
+                    src="./images/Anastasia.avif"
+                    alt="Anastasia"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="reviews-title">Анастасия Каратеева</h3>
+                <p class="reviews-text">
+                  Тренировки проходят очень весело и позитивно, время пролетает
+                  незаметно. Сергей, настояший профессионал и он не первый мой
+                  тренер. У меня есть чем сравнивать.
+                </p>
+              </div>
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img
+                    src="./images/Alexander.avif"
+                    alt="Alexander"
+                    loading="lazy" />
+                </div>
+                <h3 class="reviews-title">Александр Насонов</h3>
+                <p class="reviews-text">
+                  Очень хороший тренер. Разложит по полочкам любой технический
+                  прием бокса. Покажет и доступно объяснит.
+                </p>
+              </div>
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img
+                    src="./images/Roman.avif"
+                    alt="Roman"
+                    loading="lazy" />
+                </div>
+                <h3 class="reviews-title">Роман Стрельников</h3>
+                <p class="reviews-text">
+                  Тренируясь в группе у Сергея, я стал быстрее, точнее и
+                  сильнее. Самое главное, спокойнее и увереннее в себе
+                </p>
+              </div>
+              <div class="reviews-card">
+                <div class="reviews-card-img">
+                  <img src="./images/Tarantin.avif" alt="Sasha" loading="lazy" />
+                </div>
+                <h3 class="reviews-title">Алекcандр Тарантин</h3>
+                <p class="reviews-text">
+                  Тренируясь у этого наставника, я стал бить в 3 раза сильнее,
+                  удар поставил. Общий тонус тоже на высоте.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="gallery" class="section gallery-section">
+          <div class="container">
+            <h2>Галерея</h2>
+            <div class="gallery">
+              <div class="gallery-img" v-for="(img, index) in images" :key="index">
+                <img :src="img" :alt="'Фото ' + (index + 1)" />
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="achievements" class="section section-achievements">
+          <div class="container">
+            <h2>Спортивные достижения</h2>
+            <ul class="achievements-list">
+              <li class="achievements-item">
+                5-кратный победитель первенства области
+              </li>
+              <li class="achievements-item">
+                Призер открытого первенства Москвы
+              </li>
+              <li class="achievements-item">Призер первенства Центра России</li>
+              <li class="achievements-item">
+                Финалист Всероссийского первенства "Юность России" 1992 года в
+                Пятигорске
+              </li>
+              <li class="achievements-item">
+                Победитель Всесоюзных турниров в Волгограде, Тамбове и Липецке
+              </li>
+              <li class="achievements-item">
+                Победитель Всесоюзного первенства среди юношей 1991 года в
+                городе Новороссийск
+              </li>
+            </ul>
+          </div>
+        </section>
+        <section id="contact" class="section section-contacts">
+          <div class="container">
+            <h2>Связаться со мной</h2>
+            <div class="contacts-wrapper">
+              <div class="contacts-links">
+                <a class="contacts-link" href="tel:89205158727"
+                  ><img src="./icons/phone-1.svg" alt="phone" width="32px" /> +7
+                  (920) 515-87-27</a
+                >
+                <a class="contacts-link" href="mailto:19vas87@mail.ru"
+                  ><img src="./icons/email-2.svg" alt="email" width="32px" />
+                  19vas87@mail.ru</a
+                >
+              </div>
+              <div class="contacts-link-soc">
+                <a href="https://vk.com/id367850414" target="_blank">VK</a>
+                <a href="https://www.youtube.com/@sergeityufyakin8500" target="_blank">YouTube</a>
+              </div>
+            </div>
+          </div>
+        </section>
+        <section id="location" class="section section-map">
+          <div class="container">
+            <h2>Тренировки проводятся здесь</h2>
+            <div class="map-img">
+              <img
+                src="./images/Safari.avif"
+                alt="Место проведения тренировок"
+                loading="lazy"
+              />
+            </div>
+            <p class="map-text">
+              г. Липецк ул. Пестеля 38. Клуб "Сафари". Остановка "Швейная фирма"
+            </p>
+            <h2>И ещё здесь</h2>
+            <div class="map-img">
+              <img
+                src="./images/map.png"
+                alt="Место проведения тренировок"
+                loading="lazy"
+              />
+            </div>
+            <p class="map-text">
+              г. Липецк ул. Кривенкова 10. Остановка "С. Шуминского"
+            </p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <div class="container">
+          <p>&copy; {{ year }} Тренер по боксу. Все права защищены.</p>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
